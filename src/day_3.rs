@@ -4,11 +4,11 @@ use crate::helpers::{header, read_file};
 
 pub fn day_3() {
     header(3);
-    day_3_part_1();
-    day_3_part_2();
+    day_3_impl(false);
+    day_3_impl(true);
 }
 
-fn day_3_part_1() {
+fn day_3_impl(is_part_2: bool) {
     let input = read_file("day3/input.txt");
     let input_map = collect_map(&input);
     let mut count = 0;
@@ -17,7 +17,19 @@ fn day_3_part_1() {
         if check_spots.is_empty() {
             continue;
         }
-        for spot_check_left in 0..(check_spots.len() - 1) {
+        if !is_part_2 {
+            count += spot_check_part_1(&input_map, row, &check_spots);
+        } else {
+            count += spot_check_part_2(&input_map, row, &check_spots);
+        }
+    }
+
+    println!("{count}");
+}
+
+fn spot_check_part_1(map: &[Vec<MapSquare>], row: usize, check_spots: &[usize]) -> i32 {
+    let mut count = 0;
+    for spot_check_left in 0..(check_spots.len() - 1) {
             for spot_check_right in (spot_check_left + 1)..check_spots.len() {
                 let top_left = MapCoords {
                     col: check_spots[spot_check_left],
@@ -28,40 +40,29 @@ fn day_3_part_1() {
                     row
                 };
                 
-                if is_square(&input_map, &top_left, &top_right) {
+                if is_square(map, &top_left, &top_right) {
                     count += 1;
                 }
             }
         }
-    }
-
-    println!("{count}");
+    count
 }
 
-fn day_3_part_2() {
-    let input = read_file("day3/input.txt");
-    let input_map = collect_map(&input);
+fn spot_check_part_2(map: &[Vec<MapSquare>], row: usize, check_spots: &[usize]) -> i32 {
     let mut count = 0;
-    for row in 0..(input_map.len() - 1) {
-        let check_spots = trees_in_row(&input_map[row]);
-        if check_spots.is_empty() {
-            continue;
-        }
-        for spot in check_spots {
+    for spot in check_spots {
             let spot_coord = MapCoords {
                 row,
-                col: spot
+                col: *spot
             };
-            let potential_squares = trees_in_triangle(&input_map, &spot_coord);
+            let potential_squares = trees_in_triangle(map, &spot_coord);
             for other_corner in potential_squares {
-                if is_rot_square(&input_map, &spot_coord, &other_corner) {
+                if is_rot_square(map, &spot_coord, &other_corner) {
                     count += 1;
                 }
             }
         }
-    }
-
-    println!("{count}");
+    count
 }
 
 fn collect_map(map: &[String]) -> Vec<Vec<MapSquare>> {
