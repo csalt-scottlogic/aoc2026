@@ -26,7 +26,12 @@ fn day_4_part_2() {
 }
 
 fn process_code(code: &[BarcodeColour]) -> usize {
-    if code.iter().filter(|c| **c != BarcodeColour::Unknown).count() < 2 {
+    if code
+        .iter()
+        .filter(|c| **c != BarcodeColour::Unknown)
+        .count()
+        < 2
+    {
         1
     } else {
         for cadence in 1..code.len() {
@@ -37,7 +42,6 @@ fn process_code(code: &[BarcodeColour]) -> usize {
         code.len()
     }
 }
-
 
 fn cadence_check(code: &[BarcodeColour], cadence: usize) -> bool {
     for x in 0..=cadence {
@@ -69,7 +73,9 @@ fn collect_ginormous_barcode() -> Vec<BarcodeColour> {
 }
 
 fn collect_barcode(code: &str) -> Vec<BarcodeColour> {
-    code.chars().filter_map(|c| BarcodeColour::try_from(c).ok()).collect()
+    code.chars()
+        .filter_map(|c| BarcodeColour::try_from(c).ok())
+        .collect()
 }
 
 fn _fmt_barcode(code: &[BarcodeColour]) -> String {
@@ -79,7 +85,6 @@ fn _fmt_barcode(code: &[BarcodeColour]) -> String {
     }
     output
 }
-
 
 #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd, Hash, Debug)]
 enum BarcodeColour {
@@ -92,7 +97,7 @@ enum BarcodeColour {
     Unknown,
 }
 
-impl BarcodeColour  {
+impl BarcodeColour {
     fn fuzzy_eq(a: &BarcodeColour, b: &BarcodeColour) -> bool {
         *a == BarcodeColour::Unknown || *b == BarcodeColour::Unknown || *a == *b
     }

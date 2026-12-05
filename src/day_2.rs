@@ -18,8 +18,16 @@ fn day_2_part_1() {
 fn day_2_part_2() {
     let mut program = collect_program("day2/input.txt");
     program.sort_by(|a, b| {
-        let x = if *a == Waypoint::Red { 0 } else { 6 - u32::from(*a) };
-        let y = if *b == Waypoint::Red { 0 } else { 6 - u32::from(*b) };
+        let x = if *a == Waypoint::Red {
+            0
+        } else {
+            6 - u32::from(*a)
+        };
+        let y = if *b == Waypoint::Red {
+            0
+        } else {
+            6 - u32::from(*b)
+        };
         x.cmp(&y)
     });
     let sum = sum_distance(&program);

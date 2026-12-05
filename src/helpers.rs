@@ -1,7 +1,10 @@
 use std::{fs, path::Path};
 
 pub fn header(day: u32) {
-    println!("\nDay {day}\n{}", if day >= 10 { "------" } else { "-----" });
+    println!(
+        "\nDay {day}\n{}",
+        if day >= 10 { "------" } else { "-----" }
+    );
 }
 
 pub fn read_file(fnbase: &str) -> Vec<String> {
